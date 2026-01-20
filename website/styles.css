@@ -1,0 +1,286 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary: #12473c;
+    --text: #222;
+    --text-light: #555;
+    --bg: #1d221f;
+    --bg-muted: #f6f6f6;
+    --bg-child: #ffffff;
+
+    --radius: 12px;
+    --shadow-sm: 0 4px 14px rgba(0,0,0,0.06);
+    --shadow-md: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+/* Reset */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: "Poppins", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* HEADER CLEAN*/
+
+.header {
+    background: var(--bg-muted);
+    padding: 18px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: var(--shadow-sm);
+}
+
+.desktop-menu ul {
+    list-style: none;
+    display: flex;
+    gap: 32px;
+    justify-content: center;
+}
+
+.desktop-menu a {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 8px 4px;
+    position: relative;
+    transition: 0.3s;
+}
+
+.desktop-menu a::after {
+    content: "";
+    position: absolute;
+    left: 0; bottom: -4px;
+    width: 0%;
+    height: 2px;
+    background: var(--primary);
+    transition: 0.3s ease;
+}
+
+.desktop-menu a:hover::after {
+    width: 100%;
+}
+
+/* Mobile menu hidden for now */
+#mobileMenu { display: none; }
+
+/*HERO SECTION*/
+#HeroBox {
+    background: rgba(255, 255, 255, 0.8); /* Semi-transparent white background */
+    padding: 40px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+    display: inline-block; /* Shrink to fit content */
+}
+
+#hero {
+    text-align: center;
+    padding: 80px 20px;
+    /* Combine a gradient overlay with the neural-network background image. */
+    background-color: var(--bg-muted);
+    /* Overlay a subtle gradient that fades the image into the page background */
+    background-image: linear-gradient(180deg, rgba(246,246,246,0) 60%, var(--bg) 100%), url('neural-network-big-data-flow-600nw-2652529027.webp');
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover; /* cover ensures the image/gradient fill the section */
+}
+
+#hero h1 {
+    font-size: 3.2rem;
+    font-weight: 600;
+    letter-spacing: -1px;
+    margin-bottom: 12px;
+    color: var(--primary);
+}
+
+#hero img {
+    margin-top: 24px;
+    width: 260px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: var(--shadow-md);
+    transition: 0.3s ease;
+}
+
+#hero img:hover {
+    transform: scale(1.03);
+}
+.cta {
+    display: inline-block;
+    margin-top: 24px;
+    background: var(--primary);
+    color: white;
+    padding: 14px 26px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.cta:hover {
+    background: var(--accent);
+    transform: translateY(-2px);
+}
+
+/*SECTION TITLES*/
+
+section {
+    padding: 70px 16px;
+}
+
+
+h2, h3, h5 {
+    font-size: 2em;
+    text-align: center;
+    color: var(--primary);
+    margin-bottom: 24px;
+    font-weight: 600;
+}
+
+h6{
+    font-size: 1.5em;
+    color: var(--primary);
+    margin-top: 24px;
+    margin-bottom: 24px;
+    font-weight: 600;
+}
+
+
+
+.bold-text {
+      font-weight: bold; 
+    }
+
+/*CONTENT BOXES*/
+
+.box {
+    max-width: 1100px;
+    margin: 0 auto 30px;
+    background: var(--bg-muted);
+    padding: 28px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    font-size: 1.05rem;
+}
+
+.box h1, .box h2, .box h3, .box h4 {
+    text-align: center;
+    color: var(--primary);
+    margin: 0 0 24px;
+}
+
+.content-box {
+    display: flex; 
+    justify-content: center; 
+    align-items: center;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+.content-box img{
+    display: block;
+    margin: 20px auto;
+    width: 80%;
+    max-width: 700px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+}
+/*CONTENT BOX2*/
+
+.boxEducation {
+    justify-content: center; /* Centers items horizontally within the container */
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto 30px;
+    padding: 28px;
+    background: var(--bg-muted);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+}
+
+.boxEducation p {
+    color: var(--text-light);
+    font-size: 1.05rem;
+}
+
+
+/*SKILLS GRID (CLEAN)*/
+
+.parent {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 22px;
+}
+
+.child {
+    background: var(--bg-child);
+    padding: 22px;
+    border-radius: var(--radius);
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    transition: 0.25s ease;
+}
+
+.child:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+.child img {
+    width: 64px;
+    opacity: 0.9;
+    transition: 0.25s ease;
+}
+
+.child img:hover {
+    opacity: 1;
+}
+
+/*EDUCATION IMAGE*/
+
+
+#Education p{
+    font-size: 1em;
+    color: var(--primary);
+    margin-bottom: 24px;
+    font-weight: 600;
+}
+
+#Contact .box { text-align: center; }
+#Contact .contact-link { display: inline-flex; align-items: center; justify-content: center; background: transparent; border: none; }
+
+#Contact .contact-img {
+    width: 48px; 
+    height: auto;
+    display: block;
+    margin: 0.5rem auto 0;
+    background: transparent; 
+    border-radius: 8px; 
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: var(--bg-muted);
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+
+/*MOBILE RESPONSIVE*/
+
+@media (max-width: 650px) {
+    #hero h1 {
+        font-size: 2.4rem;
+    }
+    #hero img {
+        width: 200px;
+    }
+    .desktop-menu { display: none; }
+    #mobileMenu { display: block; }
+}
